@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Completa de Puertos de Red</title>
+    <style>
+        /* --- Estilos Generales --- */
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            background-color: #f4f7f9;
+            color: #333;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        /* --- Contenedor Principal --- */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* --- Tipografía y Títulos --- */
+        h1, h2, h3 {
+            font-weight: 600;
+            color: #1a253c;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #d9534f; /* Un rojo distintivo */
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 2.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            border-bottom: 2px solid #e0e7ee;
+            padding-bottom: 0.5rem;
+            margin-top: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* --- Estilo de Tarjeta para Contenido --- */
+        .card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* --- Tabla de Puertos --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95em;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e7ee;
+        }
+
+        thead th {
+            background-color: #337ab7; /* Azul corporativo */
+            color: white;
+            font-size: 1em;
+            text-transform: uppercase;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        tbody tr:hover {
+            background-color: #e9f5ff;
+        }
+
+        /* --- Rangos de Puertos --- */
+        .ranges-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .range-item {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid #e0e7ee;
+        }
+        
+        .range-item h3 {
+            margin-top: 0;
+            color: #337ab7;
+        }
+
+        .range-item p {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a253c;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Estilo para Código y Puertos --- */
+        code {
+            background-color: #eef2f7;
+            padding: 4px 8px;
+            border-radius: 5px;
+            font-family: "Consolas", "Courier New", monospace;
+            font-size: 0.9em;
+            color: #337ab7;
+        }
+        
+        .protocol-tcp { color: #28a745; font-weight: bold; }
+        .protocol-udp { color: #fd7e14; font-weight: bold; }
+        
+        strong {
+            color: #1a253c;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Guía Esencial de Puertos de Red</h1>
+        <p class="subtitle">Los puertos son los puntos finales de comunicación en un sistema operativo. Permiten que un ordenador distinga entre diferentes tipos de tráfico y dirija los datos a la aplicación correcta.</p>
+
+        <div class="card">
+            <h2>¿Cuántos puertos existen?</h2>
+            <p>En los protocolos de transporte como <strong>TCP</strong> (Protocolo de Control de Transmisión) y <strong>UDP</strong> (Protocolo de Datagramas de Usuario), existen un total de <strong>65,536 puertos</strong> disponibles. Se numeran del 0 al 65535.</p>
+            
+            <p>Estos puertos se dividen en tres rangos principales, gestionados por la <strong>IANA</strong> (Autoridad de Asignación de Números de Internet):</p>
+
+            <div class="ranges-grid">
+                <div class="range-item">
+                    <h3>Puertos Bien Conocidos</h3>
+                    <p>0 - 1023</p>
+                    <span>Reservados para servicios y protocolos del sistema. Requieren privilegios de administrador para ser utilizados.</span>
+                </div>
+                <div class="range-item">
+                    <h3>Puertos Registrados</h3>
+                    <p>1024 - 49151</p>
+                    <span>Asignados por la IANA para aplicaciones y servicios específicos (ej. bases de datos, juegos).</span>
+                </div>
+                <div class="range-item">
+                    <h3>Puertos Dinámicos o Privados</h3>
+                    <p>49152 - 65535</p>
+                    <span>Usados por los clientes para establecer conexiones temporales (efímeras) con los servidores.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Tabla de Puertos Esenciales y Ocupados</h2>
+            <p>A continuación, se muestra una lista de los puertos más importantes y su función principal. Es crucial conocerlos para la administración de redes, la seguridad y el diagnóstico de problemas.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Puerto</th>
+                        <th>Protocolo</th>
+                        <th>Servicio</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>20</code> / <code>21</code></td>
+                        <td><span class="protocol-tcp">TCP</span></td>
+                        <td><strong>FTP</strong> (File Transfer Protocol)</td>
+                        <td>Puerto 21 para control de conexión y 20 para transferencia de datos. Usado para transferir archivos.</td>
+                    </tr>
+                    <tr>
+                        <td><code>22</code></td>
+                        <td><span class="protocol-tcp">TCP</span></td>
+                        <td><strong>SSH</strong> (Secure Shell)</td>
+                        <td>Acceso remoto seguro, transferencia de archivos (SFTP) y túneles de red. Reemplazo de Telnet.</td>
+                    </tr>
+                    <tr>
+                        <td><code>23</code></td>
+                        <td><span class="protocol-tcp">TCP</span></td>
+                        <td><strong>Telnet</strong></td>
+                        <td>Acceso remoto a terminal no cifrado. Considerado obsoleto y muy inseguro.</td>
+                    </tr>
+                    <tr>
+                        <td><code>25</code></td>
+                        <td><span class="protocol-tcp">TCP</span></td>
+                        <td><strong>SMTP</strong> (Simple Mail Transfer Protocol)</td>
+                        <td>Utilizado para el envío de correos electrónicos entre servidores.</td>
+                    </tr>
+                    <tr>
+                        <td><code>53</code></td>
+                        <td><span class="protocol-tcp">TCP</span>/<span class="protocol-udp">UDP</span></td>
+                        <td><strong>DNS</strong> (Domain Name System)</td>
+                        <td>Traduce nombres de dominio (ej. <code>google.com</code>) a direcciones IP. UDP para consultas, TCP para transferencias de zona.</td>
+                    </tr>
+                    <tr>
+                        <td><code>67</code> / <code>68</code></td>
+                        <td><span class="protocol-udp">UDP</span></td>
+                        <td><strong>DHCP</strong> (Dynamic Host Conf. Protocol)</td>
+                        <td>Puerto 67 para el servidor y 68 para el cliente. Asigna automáticamente direcciones IP a los dispositivos de una red.</td>
+                    </tr>
+                    <tr>
+                        <td><code>80</code></td>
+                        <td><span class="protocol-tcp">TCP</span></td>
+                        <td><strong>HTTP</strong> (Hypertext Transfer Protocol)</td>
+                        <td>Protocolo fundamental para la navegación web. Transmite datos sin cifrar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>110</code></td>
+                        <td><span class="protocol-tcp">TCP</span></td>
+                        <td><strong>POP3</strong> (Post Office Protocol v3)</td>
+                        <td>Utilizado por clientes de correo para descargar emails de un servidor.</td>
+                    </tr>
+                    <tr>
+                        <td><code>123</code></td>
+                        <td><span class="protocol-udp">UDP</span></td>
+                        <td><strong>NTP</strong> (Network Time Protocol)</td>
+                        <td>Sincroniza los relojes de los dispositivos en una red con una precisión extrema.</td>
+                    </tr>
+                    <tr>
+                        <td><code>143</code></td>
+                        <td><span class="protocol-tcp">TCP</span></td>
+                        <td><strong>IMAP</strong> (Internet Message Access Protocol)</td>
+                        <td>Permite acceder y gestionar correos electrónicos directamente en el servidor. Más moderno que POP3.</td>
+                    </tr>
+                    <tr>
+                        <td><code>161</code> / <code>162</code></td>
+                        <td><span class="protocol-udp">UDP</span></td>
+                        <td><strong>SNMP</strong> (Simple Network Mgmt. Protocol)</td>
+                        <td>Utilizado para monitorizar y gestionar dispositivos de red como routers, switches e impresoras.</td>
+                    </tr>
+                    <tr>
+                        <td><code>389</code></td>
+                        <td><span class="protocol-tcp">TCP</span>/<span class="protocol-udp">UDP</span></td>
+                        <td><strong>LDAP</strong> (Lightweight Directory Access Protocol)</td>
+                        <td>Protocolo para acceder y mantener servicios de información de directorios (ej. Active Directory).</td>
+                    </tr>
+                    <tr>
+                        <td><code>443</code></td>
+                        <td><span class="protocol-tcp">TCP</span></td>
+                        <td><strong>HTTPS</strong> (HTTP Secure)</td>
+                        <td>La versión segura de HTTP. Cifra toda la comunicación entre el navegador y el servidor web usando TLS/SSL.</td>
+                    </tr>
+                    <tr>
+                        <td><code>445</code></td>
+                        <td><span class="protocol-tcp">TCP</span></td>
+                        <td><strong>SMB</strong> (Server Message Block)</td>
+                        <td>Usado para compartir archivos, impresoras y otros recursos en redes locales (principalmente Windows).</td>
+                    </tr>
+                    <tr>
+                        <td><code>587</code></td>
+                        <td><span class="protocol-tcp">TCP</span></td>
+                        <td><strong>SMTP</strong> (Submission)</td>
+                        <td>Puerto moderno y preferido para que los clientes de correo envíen emails a un servidor (con autenticación).</td>
+                    </tr>
+                    <tr>
+                        <td><code>993</code></td>
+                        <td><span class="protocol-tcp">TCP</span></td>
+                        <td><strong>IMAPS</strong> (IMAP Secure)</td>
+                        <td>Versión segura de IMAP que funciona sobre una capa de cifrado TLS/SSL.</td>
+                    </tr>
+                    <tr>
+                        <td><code>995</code></td>
+                        <td><span class="protocol-tcp">TCP</span></td>
+                        <td><strong>POP3S</strong> (POP3 Secure)</td>
+                        <td>Versión segura de POP3 que funciona sobre una capa de cifrado TLS/SSL.</td>
+                    </tr>
+                    <tr>
+                        <td><code>3306</code></td>
+                        <td><span class="protocol-tcp">TCP</span></td>
+                        <td><strong>MySQL</strong></td>
+                        <td>Puerto por defecto para uno de los sistemas de gestión de bases de datos más populares del mundo.</td>
+                    </tr>
+                    <tr>
+                        <td><code>3389</code></td>
+                        <td><span class="protocol-tcp">TCP</span></td>
+                        <td><strong>RDP</strong> (Remote Desktop Protocol)</td>
+                        <td>Protocolo de Microsoft para conectarse a otro ordenador de forma remota con una interfaz gráfica completa.</td>
+                    </tr>
+                    <tr>
+                        <td><code>5432</code></td>
+                        <td><span class="protocol-tcp">TCP</span></td>
+                        <td><strong>PostgreSQL</strong></td>
+                        <td>Puerto por defecto para el sistema de gestión de bases de datos relacionales PostgreSQL.</td>
+                    </tr>
+                    <tr>
+                        <td><code>8080</code></td>
+                        <td><span class="protocol-tcp">TCP</span></td>
+                        <td><strong>HTTP-alt</strong></td>
+                        <td>Puerto alternativo común para servidores web, proxies o aplicaciones web en desarrollo.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>
